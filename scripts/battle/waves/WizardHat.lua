@@ -17,7 +17,7 @@ function WizardHat:onStart()
             bullet.layer = 1
             bullet.remove_offscreen = false
         elseif pause == 15 then
-            pause = math.random(-80, -60)
+        pause = math.random(-80, -60)
         end
     end)
 end
