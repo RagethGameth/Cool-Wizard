@@ -7,12 +7,18 @@ function WizardHat:onStart()
     -- local hat = self:spawnBulletTo(arena, "WizardHat", arena.width / 2, -10, math.rad(0), -8)
     local hat = self:spawnBulletTo(arena, "WizardHat", arena.width / 2, -10, math.rad(0))
     self.time = 10
-
-
-    self.timer:every(1 / 2, function()
+    hat.layer = 2
+      local pause = 0
+    self.timer:every(1 / 60, function()
             -- Spawn smallbullet going left with speed 8 (see scripts/battle/bullets/smallbullet.lua)
-        local bullet = self:spawnBullet("smallbullet", hat.x, hat.y, math.rad(180), 8)         
-        bullet.remove_offscreen = false
+        pause = 1 + pause
+        if pause < 0 then 
+            local bullet = self:spawnBulletTo(arena, "smallbullet", hat.x, hat.y * 5, math.rad(90), 1)     
+            bullet.layer = 1
+            bullet.remove_offscreen = false
+        elseif pause == 15 then
+            pause = math.random(-80, -60)
+        end
     end)
 end
 function WizardHat:update()

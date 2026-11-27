@@ -37,7 +37,7 @@ function WizardHat:update()
     -- For more complicated bullet behaviours, code here gets called every update
 
     super.update(self)
-    self.x = Game.battle.arena.width / 2 + 100 * math.sin(Kristal.getTime() * 2)
+    self.x = Game.battle.arena.width / 2 + 150 * math.sin(Kristal.getTime() * 2)
 end
 
 return WizardHat
