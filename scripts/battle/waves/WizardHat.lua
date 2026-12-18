@@ -1,14 +1,9 @@
 local WizardHat, super = Class(Wave)
 
 function WizardHat:onStart()
-    -- Every 0.33 seconds...
-    -- self.timer:every(1 / 2), function()
-        -- local x = SCREEN_WIDTH - 20
-        -- local y = MathUtils.random(Game.battle.arena.top, Game.battle.arena.bottom)
-        -- local bullet = self:spawnBullet("smallbullet", x, y, math.rad(180), 8)local arena = Game.battle.arena
     Wave:setArenaSize(300, 100)
     local arena = Game.battle.arena
-    -- local hat = self:spawnBulletTo(arena, "WizardHat", arena.width / 2, -10, math.rad(0), -8)
+
     local hat = self:spawnBulletTo(arena, "WizardHat", arena.width / 2, -10, math.rad(0))
     self.time = 10
     hat.layer = 2

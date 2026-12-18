@@ -223,9 +223,9 @@ function Dummy:selectWave()
     if self.health > self.max_health * 2/3 then -- with 2/3rds or less HP left
 
         if turn == 1 then
-            self.selected_wave = "WizardHat"
+            self.selected_wave = "WizardWand"
         elseif turn == 2 then
-            self.selected_wave = "WizardHat"
+            self.selected_wave = "WizardWand"
         elseif turn == 3 then
             self.selected_wave = "aiming"
         elseif turn == 0 then
